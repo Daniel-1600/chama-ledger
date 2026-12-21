@@ -4,11 +4,11 @@ A Python CLI that turns a Kenyan savings group's WhatsApp chat into a per-member
 
 The [fictional export](data/chama.txt) contains 60 messages from eight members of Umoja. It covers pledges, contributions, loan requests, approvals, disbursements, repayments and corrections.
 
-## Sample output from Azure OpenAI
+## When a message needs clarification
 
-In this run, GPT-6 Luna flagged two transfers for review. Faith left out the amount and Njeri was unsure what her payment covered. The CLI reconciled the other entries and kept the ledger in draft.
+Faith wrote “Sent mine.” During `make run`, GPT-6 Luna asked how much she sent and what it was for. The CLI waits for a person to confirm the details before recording the transfer.
 
-![Terminal showing KES 19,750 in contributions, KES 8,000 in outstanding loans and the questions for Faith and Njeri](docs/azure-ledger.png)
+![Terminal paused at message 21, asking for the amount and purpose of Faith’s transfer](docs/azure-review.png)
 
 ## Try it without Azure
 
