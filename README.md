@@ -6,9 +6,11 @@ The [fictional export](data/chama.txt) contains 60 messages from eight members o
 
 ## When a message needs clarification
 
-Faith wrote “Sent mine.” During `make run`, GPT-6 Luna asked how much she sent and what it was for. The CLI waits for a person to confirm the details before recording the transfer.
+Faith wrote “Sent mine.” During `make run`, GPT-6 Luna asked how much she sent and what it was for. Njeri sent KES 500 but couldn't remember whether it was savings or a loan repayment, so the model asked about that too. The CLI waits for a person to confirm the details before recording either transfer.
 
-![Terminal paused at message 21, asking for the amount and purpose of Faith’s transfer](docs/azure-review.png)
+In this run both questions were deferred by pressing Enter. The CLI still printed the draft ledger, reconciled the recorded totals, listed the two pending questions and saved `out/azure.json`.
+
+![make run asking about Faith’s message #21 and Njeri’s message #35, then printing the draft contributions and loans tables with both questions pending](docs/make-run.png)
 
 ## Try it without Azure
 
