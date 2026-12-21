@@ -1,0 +1,26 @@
+[project]
+name = "chama-ledger"
+version = "0.1.0"
+description = "Agent that turns a chama WhatsApp export into a verified ledger"
+readme = "README.md"
+authors = [
+    { name = "Daniel Mungai", email = "chegedan699@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=3.74.1",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+chama-ledger = "chama_ledger:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
