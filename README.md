@@ -12,14 +12,16 @@ In this run, GPT-6 Luna flagged two transfers for review. Faith left out the amo
 
 ## Try it without Azure
 
-Run these commands from the repository root with Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+From the repository root, use Python 3.11+, [uv](https://docs.astral.sh/uv/) and GNU Make. Run `make` by itself to see the shortcuts.
 
 ```sh
-uv sync --locked
-uv run chama-ledger --demo --no-input
+make setup
+make demo
 ```
 
 The demo uses [hand-labelled proposals](data/demo.json) in place of the Azure call. It runs the same validation, review and reconciliation code. The report in `out/ledger.json` is a **draft**. Two transfers still need clarification.
+
+Use `make open` to open the most recent demo or Azure report in VS Code. This requires the `code` command on your PATH. If you don't have Make, you can run the demo directly with `uv run --locked chama-ledger --demo --no-input`.
 
 | Sample draft | KES |
 | --- | ---: |
@@ -42,14 +44,16 @@ Choose a deployment that supports [structured outputs with Chat Completions](htt
 | `AZURE_OPENAI_API_KEY` | A key for that resource |
 
 ```sh
-uv run chama-ledger data/chama.txt --treasurer Wanjiku --output out/azure.json
+make run
 ```
+
+`make run` asks for clarification interactively. Use `make draft` to leave unclear entries pending without prompts. Both write to `out/azure.json`. To use a different export or treasurer, run `make run CHAT=data/other.txt TREASURER=Amina`.
 
 The client uses the Azure OpenAI v1 endpoint. It sends the message IDs, senders, bodies and treasurer name in one request. Use fictional or authorised data. Keep the key in your environment or the ignored `.env` file. A live run can incur charges and may ask different questions from the demo. If extraction fails, the CLI exits without replacing the report.
 
 ## Review a transaction
 
-Run `uv run chama-ledger --demo` to answer the two sample questions interactively.
+Run `make review` to answer the two offline sample questions interactively.
 
 - **#21** Faith says “Sent mine.” Ask her for the amount and purpose. If she confirms a separate KES 750 contribution, enter `payment 750`.
 - **#35** Njeri mentions KES 500 but is unsure of its purpose. If she confirms it was savings, enter `payment 500`.
@@ -71,7 +75,7 @@ Two useful examples are Brian's correction on line 13, which replaces his KES 1,
 The parser expects one UTF-8 message per line in `DD/MM/YYYY, HH:MM - Name: text` format and uses line order. The sample covers one contribution cycle, one pledge and at most one loan per member. Amounts are whole KES. There is no opening balance, interest or partial loan disbursement. Sender names identify members. Real transfers still need independent confirmation.
 
 ```sh
-uv run pytest -q
+make test
 ```
 
 Tests cover the sample, interactive review, corrections, duplicates, loan rules, inconsistent totals and the Azure SDK request using an in-memory HTTP response. They require no Azure credentials.
